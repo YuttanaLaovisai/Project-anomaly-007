@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtjxbscwb4fab"
+path="res://.godot/imported/puddle-light-footsteps1.mp3-7cd2e16011bd43fdcd7ee567fe1f3813.mp3str"
+
+[deps]
+
+source_file="res://Import/Sound effects/footsteps/puddle-light-footsteps1.mp3"
+dest_files=["res://.godot/imported/puddle-light-footsteps1.mp3-7cd2e16011bd43fdcd7ee567fe1f3813.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://ou4l70pul5fb"]
+
+[ext_resource type="Script" uid="uid://3wrjqy3mjocw" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://kdlft3rj6xpo" path="res://Scripts/zoom_camera.gd" id="2_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://dhmac4tgy7vo5" path="res://Scenes/pause_menu.tscn" id="3_6t5aa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
+
+[node name="player" type="CharacterBody3D" node_paths=PackedStringArray("pause_menu") groups=["player"]]
+script = ExtResource("1_4flbx")
+pause_menu = NodePath("pause_menu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_onrkg")
+
+[node name="pivot" type="Node3D" parent="CollisionShape3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7193, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CollisionShape3D/pivot"]
+script = ExtResource("2_cvnsp")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="CollisionShape3D/pivot/Camera3D"]
+
+[node name="footsteps" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+volume_db = 6.04
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+target_position = Vector3(0, -0.1, 0)
+
+[node name="pause_menu" parent="." instance=ExtResource("3_6t5aa")]
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="fps" type="Label" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 31
+text = "144"

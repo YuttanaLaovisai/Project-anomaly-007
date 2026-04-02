@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhmac4tgy7vo5"]
+
+[ext_resource type="Script" uid="uid://buhjcwn3bsu3a" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
+
+[node name="pause_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_emv3i")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.286275)
+
+[node name="shadow quality" type="Label" parent="."]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 121.0
+offset_right = 280.0
+offset_bottom = 144.0
+text = "shadow qaulity"
+metadata/_edit_use_anchors_ = true
+
+[node name="vsync" type="Label" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 305.0
+offset_right = 268.0
+offset_bottom = 328.0
+text = "vsync : off"
+metadata/_edit_use_anchors_ = true
+
+[node name="toggle vsync" type="Button" parent="."]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 340.0
+offset_right = 350.0
+offset_bottom = 410.0
+text = "toggle
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 121.0
+offset_bottom = 152.0
+grow_horizontal = 2
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="x0_5" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "x0.5"
+metadata/_edit_use_anchors_ = true
+
+[node name="x1" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "x1"
+metadata/_edit_use_anchors_ = true
+
+[node name="x1_5" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "x1.5"
+metadata/_edit_use_anchors_ = true
+
+[node name="x2" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "x2
+"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="toggle vsync" to="." method="_on_toggle_vsync_pressed"]
+[connection signal="pressed" from="HBoxContainer/x0_5" to="." method="_on_x_0_5_pressed"]
+[connection signal="pressed" from="HBoxContainer/x1" to="." method="_on_x_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/x1_5" to="." method="_on_x_1_5_pressed"]
+[connection signal="pressed" from="HBoxContainer/x2" to="." method="_on_x_2_pressed"]

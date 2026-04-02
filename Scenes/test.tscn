@@ -1,0 +1,209 @@
+[gd_scene load_steps=15 format=4 uid="uid://tns8eq1ybh6w"]
+
+[ext_resource type="PackedScene" uid="uid://ou4l70pul5fb" path="res://Scenes/player.tscn" id="1_lc1oi"]
+[ext_resource type="Script" uid="uid://cw1r4c1d7beyv" path="res://addons/portals/scripts/portal_3d.gd" id="3_35xla"]
+[ext_resource type="Script" uid="uid://bxcel82b180o3" path="res://addons/portals/scripts/portal_boxmesh.gd" id="5_5wyu1"]
+[ext_resource type="PackedScene" uid="uid://elo8dx68yimq" path="res://Scenes/kraseu.tscn" id="5_35xla"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ys1qc"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_35xla"]
+sky_material = SubResource("ProceduralSkyMaterial_ys1qc")
+
+[sub_resource type="Environment" id="Environment_i3aeo"]
+background_mode = 2
+sky = SubResource("Sky_35xla")
+tonemap_mode = 2
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ys1qc"]
+load_path = "res://.godot/imported/texture_13.png-6582964c7d78a00f61cd077ab14fa106.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qc4db"]
+albedo_texture = SubResource("CompressedTexture2D_ys1qc")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_qc4db"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ys1qc"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_35xla"]
+_surfaces = [{
+"aabb": AABB(-1, -1.25, -1, 2, 2.5, 1),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AACAPw=="),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAQABAABAAUAAQADAAUABQADAAcAAwACAAcABwACAAYAAgAAAAYABgAAAAQABAAFAAYABgAFAAcAAAABAAIAAgABAAMA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAvwAAoD8AAAAAAACAPwAAoD8AAAAAAACAvwAAoL8AAAAAAACAPwAAoL8AAAAAAACAvwAAoD8AAIC/AACAPwAAoD8AAIC/AACAvwAAoL8AAIC/AACAPwAAoL8AAIC//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgA==")
+}]
+script = ExtResource("5_5wyu1")
+size = Vector3(2, 2.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i3aeo"]
+size = Vector3(2, 2.5, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ys1qc"]
+
+[node name="test" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_i3aeo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(2.8953, 0, 0, 0, 1, 0, 0, 0, 2.56519, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+shape = SubResource("ConcavePolygonShape3D_ys1qc")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="."]
+transform = Transform3D(0.0612572, 0, 0, 0, -7.91946, 0, 0, 0, 1, -4.69331, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D2"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 575.255, -0.5, -42.0267)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+shape = SubResource("ConcavePolygonShape3D_ys1qc")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="."]
+transform = Transform3D(0.0612572, 0, 0, 0, -7.91946, 0, 0, 0, 1.01625, 6.23326, 0, 15.6549)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D3"]
+transform = Transform3D(31.249, 0, 0, 0, 0.999999, 0, 0, 0, 41.9169, 590.958, -0.522338, -40.2803)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+shape = SubResource("ConcavePolygonShape3D_ys1qc")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="."]
+transform = Transform3D(-2.67764e-09, 0, -1.01625, 0, -7.91946, 0, 0.0612572, 0, -4.44216e-08, 26.6225, 0, -4.66332)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D4"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0.661629, -0.472735, 0.0730457)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D4"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, -280.631, -0.5, 17.8913)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D4"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 623.32, -0.5, 35.5467)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D4"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, -818.618, -0.5, -3.60143)
+material_override = SubResource("StandardMaterial3D_qc4db")
+mesh = SubResource("BoxMesh_qc4db")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4"]
+transform = Transform3D(31.2491, 0, 0, 0, 1, 0, 0, 0, 41.9169, 0, -0.5, 0)
+shape = SubResource("ConcavePolygonShape3D_ys1qc")
+
+[node name="player" parent="." instance=ExtResource("1_lc1oi")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 1, 0)
+
+[node name="Portal3D" type="Node3D" parent="." node_paths=PackedStringArray("exit_portal") groups=["portals"]]
+process_priority = 100
+process_physics_priority = 100
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67584, -4.14205)
+script = ExtResource("3_35xla")
+_portal_mesh_path = NodePath("Portal3D_Mesh")
+_teleport_area_path = NodePath("TeleportArea")
+_teleport_collider_path = NodePath("TeleportArea/Collider")
+portal_size = Vector2(2, 2.5)
+exit_portal = NodePath("../Portal3D2")
+portal_frame_width = 0.0
+viewport_size_mode = 2
+_viewport_size_fractional = 0.5
+view_direction = 0
+portal_render_layer = 524288
+is_teleport = true
+teleport_direction = 0
+rigidbody_boost = 0.0
+teleport_tolerance = 0.5
+teleport_interactions = 3
+teleport_collision_mask = 32768
+start_deactivated = false
+metadata/_custom_type_script = "uid://cw1r4c1d7beyv"
+metadata/_edit_group_ = true
+
+[node name="Portal3D_Mesh" type="MeshInstance3D" parent="Portal3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0, 0)
+layers = 524288
+material_override = SubResource("StandardMaterial3D_qc4db")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_35xla")
+
+[node name="Portal3D_Mesh2" type="MeshInstance3D" parent="Portal3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0, 0)
+layers = 524288
+material_override = SubResource("StandardMaterial3D_qc4db")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_35xla")
+
+[node name="TeleportArea" type="Area3D" parent="Portal3D"]
+
+[node name="Collider" type="CollisionShape3D" parent="Portal3D/TeleportArea"]
+shape = SubResource("BoxShape3D_i3aeo")
+
+[node name="Portal3D2" type="Node3D" parent="." node_paths=PackedStringArray("exit_portal") groups=["portals"]]
+process_priority = 100
+process_physics_priority = 100
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67584, -3.06037)
+script = ExtResource("3_35xla")
+_portal_mesh_path = NodePath("Portal3D_Mesh")
+portal_size = Vector2(2, 2.5)
+exit_portal = NodePath("../Portal3D")
+portal_frame_width = 0.0
+viewport_size_mode = 2
+_viewport_size_fractional = 0.5
+view_direction = 0
+portal_render_layer = 524288
+is_teleport = false
+start_deactivated = false
+metadata/_custom_type_script = "uid://cw1r4c1d7beyv"
+metadata/_edit_group_ = true
+
+[node name="Portal3D_Mesh" type="MeshInstance3D" parent="Portal3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0, 0)
+layers = 524288
+material_override = SubResource("StandardMaterial3D_qc4db")
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_35xla")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.700589, 2.16939, -11.007)
+mesh = SubResource("TorusMesh_ys1qc")
+
+[node name="Kraseu" parent="." instance=ExtResource("5_35xla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.751, 3.80606)
+max_contacts_reported = 1
